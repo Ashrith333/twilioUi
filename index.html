@@ -3,145 +3,142 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Call Recordings UI Mock</title>
+  <title>Orion Call Recordings</title>
   <style>
     :root {
-      --bg: #f7f8fb;
-      --surface: #ffffff;
-      --border: #d9dee8;
-      --border-dark: #c7cedb;
-      --text: #172033;
-      --muted: #5f6b85;
-      --blue: #1f6fff;
-      --blue-dark: #1259d6;
-      --header: #eef2f7;
-      --success: #e9f7ef;
-      --success-text: #1d7a46;
-      --warning: #fff5e6;
-      --warning-text: #9a6700;
-      --neutral: #f1f3f7;
-      --neutral-text: #556070;
+      --bg: #f6f8fc;
+      --card: #ffffff;
+      --line: #d9e0ea;
+      --line-soft: #e8edf4;
+      --text: #152238;
+      --muted: #667085;
+      --blue: #1868f2;
+      --blue-dark: #0f56cf;
+      --header: #f1f4f9;
+      --gray-bg: #eef2f6;
+      --gray-text: #5f6b7a;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--text);
     }
 
     .page {
-      max-width: 1600px;
+      max-width: 1560px;
       margin: 0 auto;
       padding: 28px 20px 40px;
     }
 
     h1 {
-      font-size: 32px;
-      line-height: 1.1;
-      margin: 0 0 26px;
+      margin: 0 0 22px;
+      font-size: 34px;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
 
-    .toolbar,
-    .subtoolbar {
-      display: flex;
-      gap: 14px;
-      align-items: end;
-      flex-wrap: wrap;
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
       border-radius: 16px;
       padding: 18px;
       margin-bottom: 16px;
     }
 
-    .filter-group {
-      min-width: 180px;
-      flex: 1 1 180px;
+    .topbar {
+      display: flex;
+      gap: 14px;
+      align-items: end;
+      flex-wrap: wrap;
     }
 
-    .filter-group.large {
-      flex: 1.4 1 260px;
+    .field {
+      min-width: 320px;
     }
 
-    label {
+    .field label {
       display: block;
       font-size: 13px;
       font-weight: 700;
       margin-bottom: 8px;
-      color: var(--text);
     }
 
-    input, select {
+    .field input,
+    .field select {
       width: 100%;
-      height: 46px;
-      border: 1px solid var(--border-dark);
+      height: 44px;
+      border: 1px solid var(--line);
       border-radius: 10px;
-      padding: 0 14px;
-      font-size: 15px;
+      padding: 0 12px;
+      font-size: 14px;
       color: var(--text);
-      background: #fff;
-      outline: none;
+      background: white;
     }
 
-    input::placeholder {
-      color: #7b879c;
-      font-style: italic;
+    .helper {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
     }
 
     .btn {
-      height: 46px;
+      height: 44px;
       border-radius: 10px;
-      padding: 0 18px;
-      border: 1px solid var(--border-dark);
-      background: #fff;
+      border: 1px solid var(--line);
+      background: white;
       color: var(--text);
-      font-size: 15px;
       font-weight: 700;
+      font-size: 14px;
+      padding: 0 16px;
       cursor: pointer;
     }
 
     .btn.primary {
       background: var(--blue);
-      color: #fff;
       border-color: var(--blue);
+      color: white;
     }
 
     .btn.primary:hover {
       background: var(--blue-dark);
     }
 
-    .subtoolbar {
+    .toolbar {
+      display: flex;
+      gap: 12px;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
     }
 
-    .search-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .search {
       flex: 1 1 520px;
-      max-width: 640px;
+      max-width: 700px;
     }
 
-    .search-wrap input {
-      flex: 1;
+    .search input {
+      width: 100%;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0 14px;
+      font-size: 14px;
     }
 
-    .action-group {
+    .actions {
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
     }
 
     .table-shell {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
       overflow: hidden;
     }
 
@@ -151,117 +148,112 @@
 
     table {
       width: 100%;
-      min-width: 1800px;
+      min-width: 1700px;
       border-collapse: collapse;
     }
 
     thead th {
       background: var(--header);
-      color: var(--text);
-      font-size: 14px;
       text-align: left;
-      padding: 16px 14px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: bottom;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--line);
       white-space: nowrap;
+      vertical-align: bottom;
+    }
+
+    thead .filter-row th {
+      background: #f8fafc;
+      padding: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .col-filter {
+      width: 100%;
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0 10px;
+      font-size: 12px;
+      color: var(--text);
+      background: white;
     }
 
     tbody td {
-      padding: 16px 14px;
-      border-bottom: 1px solid #e7ebf2;
+      padding: 16px 10px;
+      border-bottom: 1px solid var(--line-soft);
+      font-size: 14px;
       vertical-align: top;
-      font-size: 15px;
-      color: var(--text);
     }
 
     tbody tr:hover {
       background: #fafcff;
     }
 
-    .link {
-      color: var(--blue);
-      text-decoration: underline;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .muted {
-      color: var(--muted);
-      font-size: 13px;
+    .sub {
+      display: block;
       margin-top: 4px;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 10px;
-      border-radius: 999px;
       font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .badge.success {
-      background: var(--success);
-      color: var(--success-text);
-    }
-
-    .badge.warning {
-      background: var(--warning);
-      color: var(--warning-text);
-    }
-
-    .badge.neutral {
-      background: var(--neutral);
-      color: var(--neutral-text);
+      color: var(--muted);
     }
 
     .pill {
       display: inline-block;
-      padding: 5px 9px;
+      background: var(--gray-bg);
+      color: var(--gray-text);
       border-radius: 999px;
-      background: #edf3ff;
-      color: #2457b8;
+      padding: 4px 10px;
       font-size: 12px;
       font-weight: 700;
       margin-right: 6px;
       margin-bottom: 6px;
     }
 
-    .play-btn {
-      border: none;
-      background: var(--blue);
-      color: white;
-      border-radius: 8px;
-      padding: 8px 12px;
+    .availability {
+      font-size: 13px;
       font-weight: 700;
-      cursor: pointer;
+      color: var(--text);
+    }
+
+    .availability.na {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .action-link {
+      color: var(--blue);
+      font-weight: 700;
+      text-decoration: none;
+      margin-right: 12px;
+      white-space: nowrap;
+    }
+
+    .action-link.disabled {
+      color: #a8b1c0;
+      pointer-events: none;
     }
 
     .pagination {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 16px 18px;
-      background: #fff;
+      padding: 16px;
+      background: white;
     }
 
-    .pagination .meta {
+    .meta {
       font-size: 14px;
       color: var(--muted);
     }
 
-    .pagination .controls {
+    .pager {
       display: flex;
       gap: 10px;
     }
 
-    @media (max-width: 900px) {
-      h1 { font-size: 28px; }
-      .subtoolbar { align-items: stretch; }
-      .action-group { width: 100%; }
-      .action-group .btn { flex: 1; }
+    @media (max-width: 720px) {
+      .field { min-width: 100%; }
     }
   </style>
 </head>
@@ -269,63 +261,26 @@
   <div class="page">
     <h1>Call Recordings</h1>
 
-    <div class="toolbar">
-      <div class="filter-group">
-        <label>Date / Time</label>
-        <input type="text" placeholder="Date & Time Range" />
+    <div class="card">
+      <div class="topbar">
+        <div class="field">
+          <label>Date / Time Range</label>
+          <input value="Last 60 Days" />
+          <div class="helper">Default query range for loading records</div>
+        </div>
+        <button class="btn primary">Apply</button>
       </div>
-
-      <div class="filter-group">
-        <label>Primary Agent</label>
-        <input type="text" placeholder="Search by name" />
-      </div>
-
-      <div class="filter-group">
-        <label>Patient</label>
-        <input type="text" placeholder="Patient name / Athena ID" />
-      </div>
-
-      <div class="filter-group">
-        <label>Status</label>
-        <select>
-          <option>Select status</option>
-          <option>Completed</option>
-          <option>Declined to schedule</option>
-          <option>No answer</option>
-          <option>Voicemail</option>
-        </select>
-      </div>
-
-      <div class="filter-group">
-        <label>Direction</label>
-        <select>
-          <option>All</option>
-          <option>Inbound</option>
-          <option>Outbound</option>
-        </select>
-      </div>
-
-      <div class="filter-group">
-        <label>Market</label>
-        <select>
-          <option>All Markets</option>
-          <option>Phoenix</option>
-          <option>Dallas</option>
-          <option>Atlanta</option>
-        </select>
-      </div>
-
-      <button class="btn primary">Apply</button>
     </div>
 
-    <div class="subtoolbar">
-      <div class="search-wrap">
-        <input type="text" placeholder="Search by patient, Athena ID, phone number, or agent" />
-      </div>
-
-      <div class="action-group">
-        <button class="btn">Configure Columns</button>
-        <button class="btn">Export CSV</button>
+    <div class="card">
+      <div class="toolbar">
+        <div class="search">
+          <input placeholder="Search by patient, Athena ID, phone number, or agent" />
+        </div>
+        <div class="actions">
+          <button class="btn">Configure Columns</button>
+          <button class="btn">Export CSV</button>
+        </div>
       </div>
     </div>
 
@@ -334,7 +289,8 @@
         <table>
           <thead>
             <tr>
-              <th>Date / Time</th>
+              <th>Date</th>
+              <th>Time</th>
               <th>Primary Agent</th>
               <th>Transfer Agent(s)</th>
               <th>Patient Name</th>
@@ -346,24 +302,75 @@
               <th>Response Status</th>
               <th>Direction</th>
               <th>Duration</th>
-              <th>Recording Status</th>
+              <th>Recording</th>
               <th>Transcript</th>
-              <th>Playback</th>
+              <th>Actions</th>
+            </tr>
+            <tr class="filter-row">
+              <th><input class="col-filter" placeholder="Filter" /></th>
+              <th><input class="col-filter" placeholder="Filter" /></th>
+              <th><input class="col-filter" placeholder="Filter" /></th>
+              <th><input class="col-filter" placeholder="Filter" /></th>
+              <th><input class="col-filter" placeholder="Filter" /></th>
+              <th><input class="col-filter" placeholder="Filter" /></th>
+              <th><input class="col-filter" placeholder="Filter" /></th>
+              <th><input class="col-filter" placeholder="Filter" /></th>
+              <th>
+                <select class="col-filter">
+                  <option>All</option>
+                  <option>Phoenix</option>
+                  <option>Dallas</option>
+                  <option>Atlanta</option>
+                </select>
+              </th>
+              <th>
+                <select class="col-filter">
+                  <option>All</option>
+                  <option>Scheduled</option>
+                  <option>Declined to schedule</option>
+                  <option>No answer</option>
+                  <option>Voicemail</option>
+                </select>
+              </th>
+              <th>
+                <select class="col-filter">
+                  <option>All</option>
+                  <option>Connected</option>
+                  <option>Voicemail left</option>
+                  <option>No pickup</option>
+                </select>
+              </th>
+              <th>
+                <select class="col-filter">
+                  <option>All</option>
+                  <option>Inbound</option>
+                  <option>Outbound</option>
+                </select>
+              </th>
+              <th><input class="col-filter" placeholder="Filter" /></th>
+              <th>
+                <select class="col-filter">
+                  <option>All</option>
+                  <option>Available</option>
+                  <option>Not Available</option>
+                </select>
+              </th>
+              <th>
+                <select class="col-filter">
+                  <option>All</option>
+                  <option>Available</option>
+                  <option>Not Available</option>
+                </select>
+              </th>
+              <th>—</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>
-                <div class="link">Mar 10, 2026</div>
-                <div class="muted">06:36 AM PDT</div>
-              </td>
-              <td>
-                Ashwin Patel
-                <div class="muted">EMP-10428</div>
-              </td>
-              <td>
-                <span class="pill">Maria Chen</span>
-              </td>
+              <td>Mar 10, 2026</td>
+              <td>06:36 AM PDT</td>
+              <td>Ashwin Patel<span class="sub">EMP-10428</span></td>
+              <td><span class="pill">Maria Chen</span></td>
               <td>John Carter</td>
               <td>ATH-882914</td>
               <td>+1 313 546 0900</td>
@@ -372,25 +379,20 @@
               <td>Declined to schedule</td>
               <td>Connected</td>
               <td>Outbound</td>
-              <td>17 min 24 sec</td>
-              <td><span class="badge success">Available</span></td>
-              <td><span class="badge success">Available</span></td>
-              <td><button class="play-btn">Play</button></td>
+              <td>17m 24s</td>
+              <td><span class="availability">Available</span></td>
+              <td><span class="availability">Available</span></td>
+              <td>
+                <a class="action-link" href="#">Play</a>
+                <a class="action-link" href="#">Transcript</a>
+                <a class="action-link" href="#">Share</a>
+              </td>
             </tr>
-
             <tr>
-              <td>
-                <div class="link">Mar 10, 2026</div>
-                <div class="muted">06:11 AM PDT</div>
-              </td>
-              <td>
-                Priya Nair
-                <div class="muted">EMP-10917</div>
-              </td>
-              <td>
-                <span class="pill">Crosbie Marine</span>
-                <span class="pill">Aida Lopez</span>
-              </td>
+              <td>Mar 10, 2026</td>
+              <td>06:11 AM PDT</td>
+              <td>Priya Nair<span class="sub">EMP-10917</span></td>
+              <td><span class="pill">Crosbie Marine</span><span class="pill">Aida Lopez</span></td>
               <td>Maria Gonzales</td>
               <td>ATH-910233</td>
               <td>+1 617 938 1111</td>
@@ -399,21 +401,19 @@
               <td>Scheduled</td>
               <td>Connected</td>
               <td>Outbound</td>
-              <td>9 min 08 sec</td>
-              <td><span class="badge success">Available</span></td>
-              <td><span class="badge neutral">Not Available</span></td>
-              <td><button class="play-btn">Play</button></td>
+              <td>9m 08s</td>
+              <td><span class="availability">Available</span></td>
+              <td><span class="availability na">Not Available</span></td>
+              <td>
+                <a class="action-link" href="#">Play</a>
+                <a class="action-link disabled" href="#">Transcript</a>
+                <a class="action-link" href="#">Share</a>
+              </td>
             </tr>
-
             <tr>
-              <td>
-                <div class="link">Mar 10, 2026</div>
-                <div class="muted">05:49 AM PDT</div>
-              </td>
-              <td>
-                Aireal Travis
-                <div class="muted">EMP-10255</div>
-              </td>
+              <td>Mar 10, 2026</td>
+              <td>05:49 AM PDT</td>
+              <td>Aireal Travis<span class="sub">EMP-10255</span></td>
               <td>—</td>
               <td>Keisha Brown</td>
               <td>ATH-772541</td>
@@ -423,21 +423,19 @@
               <td>No answer</td>
               <td>Voicemail left</td>
               <td>Outbound</td>
-              <td>44 sec</td>
-              <td><span class="badge warning">Processing</span></td>
-              <td><span class="badge neutral">Pending</span></td>
-              <td><button class="play-btn">Play</button></td>
+              <td>44s</td>
+              <td><span class="availability na">Not Available</span></td>
+              <td><span class="availability na">Not Available</span></td>
+              <td>
+                <a class="action-link disabled" href="#">Play</a>
+                <a class="action-link disabled" href="#">Transcript</a>
+                <a class="action-link disabled" href="#">Share</a>
+              </td>
             </tr>
-
             <tr>
-              <td>
-                <div class="link">Mar 09, 2026</div>
-                <div class="muted">07:18 PM PDT</div>
-              </td>
-              <td>
-                Daniel Kim
-                <div class="muted">EMP-11220</div>
-              </td>
+              <td>Mar 09, 2026</td>
+              <td>07:18 PM PDT</td>
+              <td>Daniel Kim<span class="sub">EMP-11220</span></td>
               <td>—</td>
               <td>Andrea Lewis</td>
               <td>ATH-665209</td>
@@ -447,44 +445,22 @@
               <td>Scheduled</td>
               <td>Connected</td>
               <td>Inbound</td>
-              <td>12 min 51 sec</td>
-              <td><span class="badge success">Available</span></td>
-              <td><span class="badge success">Available</span></td>
-              <td><button class="play-btn">Play</button></td>
-            </tr>
-
-            <tr>
+              <td>12m 51s</td>
+              <td><span class="availability">Available</span></td>
+              <td><span class="availability">Available</span></td>
               <td>
-                <div class="link">Mar 09, 2026</div>
-                <div class="muted">04:02 PM PDT</div>
+                <a class="action-link" href="#">Play</a>
+                <a class="action-link" href="#">Transcript</a>
+                <a class="action-link" href="#">Share</a>
               </td>
-              <td>
-                Monica Reyes
-                <div class="muted">EMP-11804</div>
-              </td>
-              <td>
-                <span class="pill">James Hall</span>
-              </td>
-              <td>Robert Ellis</td>
-              <td>ATH-548112</td>
-              <td>+1 312 555 9812</td>
-              <td>+1 312 555 1022</td>
-              <td>Dallas</td>
-              <td>Complaint follow-up</td>
-              <td>Connected</td>
-              <td>Inbound</td>
-              <td>21 min 03 sec</td>
-              <td><span class="badge success">Available</span></td>
-              <td><span class="badge success">Available</span></td>
-              <td><button class="play-btn">Play</button></td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <div class="pagination">
-        <div class="meta">Showing 1–5 of 1,248 recordings</div>
-        <div class="controls">
+        <div class="meta">Showing 1–4 of 1,248 recordings</div>
+        <div class="pager">
           <button class="btn">Previous</button>
           <button class="btn primary">Next</button>
         </div>
